@@ -1,0 +1,122 @@
+/* Stile del banner "In evidenza" della home.
+   Il banner e' generato da create_banner.sh in banner.html e viene
+   incluso nella home con un <object>, come le altre sezioni del sito.
+   Per cambiare l'aspetto basta modificare questo file: non serve
+   rigenerare nulla. */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    background: #ffffff;
+}
+
+.banner-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 20px 14px 20px;
+}
+
+.banner-head h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #041725;
+}
+
+.banner-head .links a {
+    margin-left: 18px;
+    font-size: 13px;
+    color: #041725;
+    text-decoration: none;
+    border-bottom: 2px solid rgb(255, 178, 0);
+    padding-bottom: 1px;
+}
+
+.banner-head .links a:hover { color: rgb(194, 34, 52); }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding: 0 20px 20px 20px;
+}
+
+/* Sotto i 900px le card passano a due per riga, sotto i 480px a una.
+   Serve perche' lo stesso banner viene incluso anche nei layout
+   smartphone della home. */
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .cards { grid-template-columns: 1fr; } }
+
+.card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e6e6e6;
+    border-radius: 6px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 6px 18px rgba(4, 23, 37, 0.15);
+    transform: translateY(-2px);
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.card .body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    padding: 10px 12px 14px 12px;
+}
+
+.tipo {
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #6b7785;
+}
+
+.titolo {
+    font-size: 14px;
+    line-height: 1.35;
+    font-weight: 400;
+    color: #041725;
+}
+
+/* La data degli eventi va sul badge ambra del sito. I risultati non
+   hanno una data nella loro lista, solo un hashtag: quello usa lo
+   stile .tag, piu' discreto, per non far sembrare il tag una data. */
+.meta {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #041725;
+    background: rgb(255, 178, 0);
+}
+
+.meta.tag {
+    background: #eef2f5;
+    color: #41525f;
+    font-weight: 400;
+    font-style: italic;
+}

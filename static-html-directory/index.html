@@ -8,6 +8,19 @@
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,300" rel="stylesheet" type="text/css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Indie Flower">
     <link rel="stylesheet" href="style.css" />
+
+    <!-- Banner "In evidenza" della home (banner.html, generato da
+         create_banner.sh). L'altezza definitiva la calcola lo script in
+         fondo a questa pagina leggendo il contenuto del banner; queste
+         misure sono il punto di partenza e il ripiego se il JavaScript
+         non gira. Stanno qui e non in style.css perche' quel file
+         contiene, dalla riga 881 in poi, un blocco di HTML esportato da
+         Excel che manda in errore il parser CSS. -->
+    <style>
+        .banner-obj { display: block; width: 100%; border: 0; height: 360px; }
+        @media (max-width: 900px) { .banner-obj { height: 640px; } }
+        @media (max-width: 480px) { .banner-obj { height: 1160px; } }
+    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 </head>
 
@@ -156,14 +169,16 @@
         </section>
 
 
-<!--
+        <!-- BANNER "IN EVIDENZA"
+             Contenuto generato da create_banner.sh nel file banner.html:
+             pesca i primi 2 eventi e i primi 2 risultati dalle rispettive
+             lista_eventi.txt. L'altezza viene adattata dallo script in
+             fondo a questa pagina. -->
         <section id="panel_slideshow">
-            <div class="container" style=" position:unset; overflow:hidden; height:400px; margin-top:200px">
-                <object type="text/html" data="Slider.html" style="padding:0px;overflow:hidden;width:100%;height:100%;">
-                </object>
+            <div class="container" style="position:unset; overflow:visible; height:auto; margin-top:160px">
+                <object type="text/html" data="banner.html" class="banner-obj"></object>
             </div>
         </section>
-      -->
 
         <!-- FOOTER -->
         <section id="panel_footer">
@@ -259,12 +274,10 @@
                 <p><a href="./planetologia.html"><button class="button">Leggi di più</button></a></p>
                 <br>
                 <br>
-<!--
-                <div class="container" style=" position:unset; overflow:hidden; height:300px">
-                    <object type="text/html" data="Slider.html" style="padding:0px;overflow:hidden;width:100%;height:100%;">
-                    </object>
+                <!-- BANNER "IN EVIDENZA" - versione per smartphone -->
+                <div class="container" style="position:unset; overflow:visible; height:auto">
+                    <object type="text/html" data="banner.html" class="banner-obj"></object>
                 </div>
-              -->
 
 
         </div>
@@ -379,7 +392,10 @@
                     </tr>
                 </table>
 
-
+                <!-- BANNER "IN EVIDENZA" - versione per smartphone landscape -->
+                <div class="container" style="position:unset; overflow:visible; height:auto">
+                    <object type="text/html" data="banner.html" class="banner-obj"></object>
+                </div>
 
         </div>
     </div>
@@ -423,7 +439,26 @@
     <script src="js/skrollr.menu.min.js"></script>
     <script src="js/menu_collaps.js"></script>
     <script src="js/dropdpwn.js"></script>
-    <script src="js/slideshow.js"></script>
+
+    <!-- Adatta l'altezza del banner "In evidenza" al suo contenuto.
+         banner.html sta sullo stesso dominio, quindi la si puo' leggere
+         direttamente. Senza questo, l'altezza resta quella fissa del CSS
+         qui sopra e il banner verrebbe tagliato se i titoli si allungano. -->
+    <script>
+        function adattaBanner() {
+            var banner = document.querySelectorAll('object.banner-obj');
+            for (var i = 0; i < banner.length; i++) {
+                try {
+                    var doc = banner[i].contentDocument;
+                    if (doc && doc.body && doc.body.scrollHeight > 0) {
+                        banner[i].style.height = doc.body.scrollHeight + 'px';
+                    }
+                } catch (e) { /* se non si puo' leggere, resta l'altezza del CSS */ }
+            }
+        }
+        window.addEventListener('load', adattaBanner);
+        window.addEventListener('resize', adattaBanner);
+    </script>
 </body>
 
 </html>
