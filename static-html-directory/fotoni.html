@@ -76,7 +76,22 @@
     </div>
     </section>
 
-    <div class="background"	style="background-color: #041725; height:0px;">
+    <!-- NOTIZIE, EVENTI E PUBBLICAZIONI DELL'AREA
+     Le card stanno in aree/fotoni.html, generato da create_aree.sh a partire
+     dalle liste del sito e da aree/assegnazioni.txt. L'altezza la adatta lo
+     script in fondo alla pagina. -->
+<style>
+  .area-obj { display: block; width: 100%; border: 0; height: 800px; }
+  #area_contenuti { clear: both; position: relative; padding: 40px 0 30px 0; background: #ffffff; }
+  #area_contenuti .area-titolo { margin: 0 0 10px 0; padding: 0 20px; font-size: 30px; font-weight: 300;
+      color: #333; text-transform: uppercase; text-align: center; }
+</style>
+<section id="area_contenuti">
+    <h2 class="area-titolo">I <span style="color:#A20002; font-size: 2.2rem; font-weight: 400;">R</span>ISULTATI <span style="color:#A20002; font-size: 2.2rem;    font-weight: 400;">O</span>TTENUTI</h2>
+    <object type="text/html" data="aree/fotoni.html" class="area-obj"></object>
+</section>
+
+<div class="background"	style="background-color: #041725; height:0px;">
       <div class="row" style="align:center;margin-left:0%;margin-right: 0%; margin-bottom:0px;">
 	<div class="col_footer_20">
 	  <img src="img/logo_unipg_SC.png" alt="logo_super-c" style="height:90px;margin-top:20px;margin-left:20px; float:left;"></div>
@@ -113,5 +128,22 @@
 <script src="js/menu_collaps_page.js"></script>
 <script src="js/dropdpwn.js"></script>
 
+
+    <!-- Adatta l'altezza delle card dell'area (aree/*.html) al contenuto. -->
+    <script>
+        function adattaArea() {
+            var o = document.querySelectorAll('object.area-obj');
+            for (var i = 0; i < o.length; i++) {
+                try {
+                    var doc = o[i].contentDocument;
+                    if (doc && doc.body && doc.body.scrollHeight > 0) {
+                        o[i].style.height = doc.body.scrollHeight + 'px';
+                    }
+                } catch (e) { /* resta l'altezza del CSS */ }
+            }
+        }
+        window.addEventListener('load', adattaArea);
+        window.addEventListener('resize', adattaArea);
+    </script>
 </body>
 </html>

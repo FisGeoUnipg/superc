@@ -1,0 +1,67 @@
+# Assegnazione di eventi e pubblicazioni alle 4 aree di Super-C.
+# Letto da create_aree.sh, che genera aree/<area>.html.
+#
+# Aree:  rc  fotoni  onde_gravitazionali  planetologia
+#
+# Formato (campi separati da ~, come nelle altre liste del sito):
+#   area ~ evento        ~ titolo ~ data      (titolo e data come in eventi/lista_eventi.txt)
+#   area ~ pubblicazione ~ file               (nome del file in pubblicazioni/)
+#
+# Una voce puo' stare in piu' aree: basta ripeterla con un'altra area.
+# Le voci non elencate qui non compaiono in nessuna area.
+# I RISULTATI non vanno qui: finiscono nell'area giusta da soli,
+# in base al loro hashtag (#RaggiCosmici, #Fotoni, #OndeGravitazionali,
+# #Planetologia) in risultati_progetti/lista_eventi.txt.
+# L'ordine non conta: le voci escono nell'ordine delle liste originali
+# (eventi/lista_eventi.txt e pubblicazioni.html), cioe' dal piu' recente.
+
+# ---------------- RAGGI COSMICI ----------------
+rc~evento~International Cosmic Day 2026 – 30 studenti del Liceo Alessi di Perugia~19 Nov 2026
+rc~evento~International Cosmic Day 2025~13 Nov 2025
+rc~evento~Particelle nella nebbia~26 Set 2025
+rc~evento~A Terni i test per il lancio di un nuovo rivelatore di particelle~6 Feb 2025
+rc~evento~International Cosmic Day 2024~26 Nov 2024
+rc~evento~Radiation in space: evaluation of risk, dosis, and shielding~21 Nov 2024
+rc~evento~Particelle nella nebbia~27 Set 2024
+rc~evento~Studiare l’Universo attraverso l’infinitamente piccolo~Feb-Mag 2023
+rc~evento~International Cosmic Day 2023~21 Nov 2023
+rc~evento~Il viaggio dei Raggi Cosmici~29 Set 2023
+rc~pubblicazione~maggio_2025.html
+rc~pubblicazione~febbraio_2025_0.html
+rc~pubblicazione~febbraio_2025_1.html
+rc~pubblicazione~giugno_2024.html
+rc~pubblicazione~ottobre_2023.html
+rc~pubblicazione~maggio_2023.html
+rc~pubblicazione~aprile_2023.html
+
+# ---------------- FOTONI ----------------
+fotoni~evento~L’Osservatorio di Borgo Coloti~23 Gen 2026
+fotoni~evento~Fermi Masterclass 2025~28 Mar 2025
+fotoni~evento~Stelle, Galassie ed Universo~Apr-Mag 2024
+fotoni~evento~Decoding the Lives of Red Giant Stars:New Spectroscopic Clue~4 Ott 2023
+fotoni~evento~Una Notte all'Osservatorio~6 Mag 2023
+fotoni~evento~Una Notte all'Osservatorio~4 Apr 2023
+fotoni~evento~Una Notte all'Osservatorio~3 Mar 2023
+fotoni~pubblicazione~luglio_2025_3.html
+fotoni~pubblicazione~luglio_2025_2.html
+fotoni~pubblicazione~luglio_2025.html
+fotoni~pubblicazione~dicembre_2024.html
+fotoni~pubblicazione~settembre_2024.html
+fotoni~pubblicazione~settembre_2024_2.html
+fotoni~pubblicazione~agosto_2023.html
+
+# ---------------- ONDE GRAVITAZIONALI ----------------
+onde_gravitazionali~evento~Inaugurato il Laboratorio CAOS~14 Mag 2026
+onde_gravitazionali~evento~L'irresistibile attrazione della gravità – Viaggio alla scoperta dei buchi neri~20 Nov 2025
+onde_gravitazionali~evento~Onde gravitazionali: la sfida del detector~26 Set 2025
+onde_gravitazionali~evento~Onde gravitazionali: la sfida del detector~27 Set 2024
+onde_gravitazionali~evento~Ascoltare l’Universo con le onde gravitazionali: la nascita dell’astronomia multimessaggera~22 Apr 2023
+onde_gravitazionali~pubblicazione~gennaio_2026.html
+onde_gravitazionali~pubblicazione~aprile_2024.html
+
+# ---------------- PLANETOLOGIA ----------------
+planetologia~evento~Esplorazione del Sistema Solare~2026
+planetologia~evento~Luna, Marte, Mercurio: figli, fratelli, cugini della Terra~21 Nov 2024
+planetologia~pubblicazione~inpress_2025.html
+planetologia~pubblicazione~gennaio_2025.html
+planetologia~pubblicazione~maggio_2024.html
