@@ -78,17 +78,17 @@
 <!-- NOTIZIE, EVENTI E PUBBLICAZIONI DELL'AREA
      Le card stanno in aree/planetologia.html, generato da create_aree.sh a partire
      dalle liste del sito e da aree/assegnazioni.txt. L'altezza la adatta lo
-     script in fondo alla pagina. -->
+     script in fondo alla pagina.
+     E' un <div> e non una <section> di proposito: js/menu_collaps.js
+     forza ogni <section> all'altezza della finestra e le card
+     finirebbero sotto il footer. -->
 <style>
   .area-obj { display: block; width: 100%; border: 0; height: 800px; }
-  #area_contenuti { clear: both; position: relative; padding: 40px 0 30px 0; background: #ffffff; }
-  #area_contenuti .area-titolo { margin: 0 0 10px 0; padding: 0 20px; font-size: 30px; font-weight: 300;
-      color: #333; text-transform: uppercase; text-align: center; }
+  #area_contenuti { clear: both; position: relative; padding: 30px 0 30px 0; background: #ffffff; }
 </style>
-<section id="area_contenuti">
-    <h2 class="area-titolo">I <span style="color:#A20002; font-size: 2.2rem; font-weight: 400;">R</span>ISULTATI <span style="color:#A20002; font-size: 2.2rem;    font-weight: 400;">O</span>TTENUTI</h2>
+<div id="area_contenuti">
     <object type="text/html" data="aree/planetologia.html" class="area-obj"></object>
-</section>
+</div>
 
 <!-- footer -->
 
